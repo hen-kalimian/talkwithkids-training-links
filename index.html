@@ -253,8 +253,9 @@
   <div class="footer-note">talkwithkids.co.il · דף פרטי למשתתפות התוכנית</div>
 </div>
 
+<script src="sessions.js?v=1"></script>
 <script>
-  const DATES = ["05.10.26","02.11.26","07.12.26","04.01.27","01.02.27","01.03.27","05.04.27","03.05.27","07.06.27","05.07.27","02.08.27","06.09.27"];
+  const DATES = tkSessions().map(s => s.label); /* 12 המפגשים הקרובים, מחושבים אוטומטית (sessions.js) */
   const el = document.getElementById('datesList');
   const today = new Date(); today.setHours(0,0,0,0);
   const upcoming = DATES.filter(d => { const [dd,mm,yy] = d.split('.').map(Number); return new Date(2000+yy, mm-1, dd) >= today; });
