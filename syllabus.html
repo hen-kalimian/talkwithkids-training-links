@@ -103,6 +103,27 @@ h2 em{color:#D14175}
 .cta b{color:var(--berry)}
 ul.dots li:before{background:#E0648A}
 </style>
+<style>
+.tbl{width:100%;border-collapse:separate;border-spacing:0 1.4mm;font-size:10.3pt;line-height:1.35}
+.tbl th{font:800 9.5pt 'Rubik';color:var(--berry);text-align:right;padding:0 3mm 0.6mm}
+.tbl th.c,.tbl td.c{text-align:center}
+.tbl td{background:#FFF6F9;padding:1.7mm 3mm;border-top:1pt solid #F6DCE4;border-bottom:1pt solid #F6DCE4;vertical-align:middle}
+.tbl td:first-child{border-right:1pt solid #F6DCE4;border-radius:0 3.5mm 3.5mm 0;font-weight:600}
+.tbl td:last-child{border-left:1pt solid #F6DCE4;border-radius:3.5mm 0 0 3.5mm}
+.tbl td.c{font:800 11pt 'Rubik';color:#D14175;width:17mm}
+.tbl td small{display:block;font-weight:400;font-size:9.3pt;color:#6b4a4f;line-height:1.3}
+.tbl tr.tot td{background:#FDE1EA;font-weight:800;border-color:#F3C4D3}
+.sub{font:600 11.5pt/1.4 'Open Sans';color:var(--berry);margin:-1mm 0 3mm}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:3mm 0}
+.rung{background:#FFF6F9;border:1pt solid #F6DCE4;border-radius:5mm;padding:3.5mm 3.5mm}
+.rung i{font:800 12pt 'Rubik';font-style:normal;color:#fff;background:#E0648A;border-radius:50%;width:8mm;height:8mm;display:grid;place-items:center;margin-bottom:1.5mm}
+.rung b{display:block;font:800 11pt/1.2 'Rubik';color:var(--head);margin-bottom:1mm}
+.rung span{font-size:9.6pt;line-height:1.35;display:block}
+.chips.small .chip{min-width:36mm;padding:3mm 4mm}
+.chips.small .chip b{font-size:18pt}
+.mini{font-size:9.3pt;color:#6b4a4f;margin:1mm 0 0}
+.lessons.tight{gap:2mm 5mm}.lessons.tight .les{min-height:0;padding:1.6mm 4mm !important}.lessons.tight .les span{font-size:11pt;line-height:1.25}.lessons.tight{margin:3mm 0}
+</style>
 </head>
 <body>
 
@@ -119,6 +140,7 @@ ul.dots li:before{background:#E0648A}
       <div class="chip"><b>12</b><span>שיעורים מקצועיים</span></div>
       <div class="chip"><b>8</b><span>שיעורים עסקיים</span></div>
       <div class="chip"><b>12</b><span>מפגשי זום חיים</span></div>
+      <div class="chip"><b>549</b><span>משחקים דיגיטליים</span></div>
     </div>
   </div>
   <div class="who">מיועדת ל<b>גננות, מורות, קלינאיות תקשורת, מרפאות בעיסוק, סייעות ומדריכות הורים</b></div>
@@ -143,7 +165,7 @@ ul.dots li:before{background:#E0648A}
         <li>כל שיעורי ההכשרה המקצועית וההכשרה העסקית</li>
         <li>חוברת 100 מערכי שיעור לעבודה פרטנית ולעבודה בקבוצה</li>
         <li>כל החוברות להדפסה וקלפי תומכי זיכרון</li>
-        <li>כל המשחקים הדיגיטליים לעבודה עם הילדים</li>
+        <li>549 משחקים דיגיטליים לעבודה עם הילדים</li>
         <li>שנה של ליווי מקצועי ועסקי</li>
       </ul>
     </div>
@@ -157,7 +179,7 @@ ul.dots li:before{background:#E0648A}
   <div class="content">
     <h2>שלב 1: <em>הכשרה מקצועית</em></h2>
     <p>12 שיעורים בקצב אישי. בכל שיעור מטלה מעשית וקובץ נלווה, כמו תרשים, צ'קליסט וטבלה לעבודה עם תלמיד.</p>
-    <div class="lessons">
+    <div class="lessons tight">
       <div class="les open"><i>0</i><span>ברוך בואך: נהלים והגשת העבודה</span></div>
       <div class="les"><i>1</i><span>האותיות: התפתחות, מיפוי והקנייה ראשונית</span></div>
       <div class="les"><i>2</i><span>האותיות: מטרות ופעילויות להטמעה (גילאי 3-6)</span></div>
@@ -174,6 +196,7 @@ ul.dots li:before{background:#E0648A}
       <div class="les bonus"><i>+</i><span>בונוס: מוכנות חברתית-רגשית בקבוצות</span></div>
       <div class="les bonus"><i>+</i><span>בונוס: פיצוח שגיאות כתיב</span></div>
       <div class="les bonus"><i>+</i><span>בונוס: השיטות הסודיות ללימוד לוח הכפל</span></div>
+      <div class="les bonus"><i>+</i><span>בונוס: מיפוי לילדי כיתות א'-ג'</span></div>
     </div>
     <div class="box pink">
       <h3>עבודה מסכמת ותעודה</h3>
@@ -183,6 +206,58 @@ ul.dots li:before{background:#E0648A}
       <h3>על השיטה</h3>
       <p>"קוראים בקלות" משלבת כמה ערוצי למידה במקביל: תומכי זיכרון וסיפורי אותיות, שירים ודקלומים, משחקים דיגיטליים, תחושה ותנועה ודפי עבודה. המטרה שהילדים יבקשו לחזור וללמוד.</p>
     </div>
+  </div>
+  <div class="sig">חן קלימיאן | לדבר עם ילדים</div>
+</section>
+
+<!-- 3א מה בכל שיעור מקצועי -->
+<section class="page">
+  <div class="shape" style="width:44mm;height:44mm;background:var(--pink);top:-12mm;left:-12mm"></div>
+  <div class="content">
+    <h2>מה יש <em>בכל שיעור מקצועי</em></h2>
+    <p>בשיעורים 1 עד 11: הקלטת השיעור, משימה מעשית וקבצים נלווים. סך הכול 87 סרטונים בהכשרה המקצועית.</p>
+    <table class="tbl"><thead><tr><th>שיעור</th><th class="c">סרטונים</th></tr></thead><tbody>
+<tr><td>ברוך בואך: נהלים והגשת העבודה</td><td class="c">1</td></tr>
+<tr><td>1. האותיות: התפתחות, מיפוי והקנייה ראשונית<small>כולל 7 סרטוני סיפורי תומכי הזיכרון לאותיות</small></td><td class="c">10</td></tr>
+<tr><td>2. האותיות: מטרות ופעילויות להטמעה</td><td class="c">4</td></tr>
+<tr><td>3. התפתחות הכתיבה וגרפומוטוריקה</td><td class="c">8</td></tr>
+<tr><td>4. מודעות פונולוגית</td><td class="c">4</td></tr>
+<tr><td>5. התפתחות הקריאה והכתיבה והקניית סימני הניקוד<small>כולל 9 סרטוני סיפורי תומכי הזיכרון לניקוד</small></td><td class="c">15</td></tr>
+<tr><td>6. מעבר מהברות למילים ולקריאה שוטפת<small>כולל סיכום חמש הטכניקות לשיפור שטף הקריאה</small></td><td class="c">4</td></tr>
+<tr><td>7. מוכנות בחשבון: ספירה, מנייה והספרות<small>כולל 10 סרטוני סיפורי תומכי הזיכרון לספרות</small></td><td class="c">11</td></tr>
+<tr><td>8. מוכנות בחשבון: הרצף, חיבור וחיסור<small>כולל סיכום 9 השלבים</small></td><td class="c">3</td></tr>
+<tr><td>9. מיפוי בשיטת קוראים בקלות<small>טפסי מיפוי לגן ולבית הספר</small></td><td class="c">4</td></tr>
+<tr><td>10. מבנה השיעור וחוברת המערכים</td><td class="c">4</td></tr>
+<tr><td>11. כלים להתמודדות עם אתגרים בקבוצה</td><td class="c">2</td></tr>
+<tr><td>12. בינה מלאכותית ליצירת חומרי למידה ומשחק<small>קנבה, ג'מיני, קלוד, צ'אט GPT ועוד</small></td><td class="c">10</td></tr>
+<tr><td>בונוסים<small>מוכנות חברתית-רגשית, פיצוח שגיאות כתיב, 12 השיטות ללימוד לוח הכפל ומיפוי לילדי כיתות א'-ג'</small></td><td class="c">7</td></tr>
+<tr class="tot"><td>סך הכול בהכשרה המקצועית</td><td class="c">87</td></tr>
+</tbody></table>
+  </div>
+  <div class="sig">חן קלימיאן | לדבר עם ילדים</div>
+</section>
+
+<!-- 3ב המשחקים והניקוד -->
+<section class="page">
+  <div class="shape" style="width:40mm;height:40mm;background:var(--sky);top:-12mm;left:-10mm"></div>
+  <div class="content">
+    <h2>המשחקים הדיגיטליים <em>והקניית הניקוד</em></h2>
+    <p>בהכשרה את מקבלת את כל 549 המשחקים של התוכנית, אותם המשחקים שהילדים משחקים. אפשר לעבוד איתם בקבוצה, בשיעור פרטי או להשאיר אותם להורים לתרגול בבית.</p>
+    <div class="chips small" style="margin-bottom:3mm">
+      <div class="chip"><b>172</b><span>אותיות בקלות</span></div>
+      <div class="chip"><b>216</b><span>קוראים בקלות</span></div>
+      <div class="chip"><b>123</b><span>מספרים בקלות</span></div>
+      <div class="chip"><b>38</b><span>מודעות פונולוגית</span></div>
+    </div>
+    <p>בכל שלב של התוכנית כ-21 משחקים בממוצע, ולכל קבוצת אותיות יש סרטון ומשחקים לתרגול כל האותיות יחד.</p>
+    <h3 style="margin-top:4mm">הקניית סימן הניקוד: ארבע רמות לכל סימן</h3>
+    <div class="ladder">
+      <div class="rung"><i>1</i><b>בידוד והברה</b><span>הסימן לבד ובהברה: הילד מזהה את הצליל שלו.</span></div>
+      <div class="rung"><i>2</i><b>עם קמץ ופתח</b><span>הסימן החדש מול סימנים שכבר מוכרים.</span></div>
+      <div class="rung"><i>3</i><b>במילים</b><span>הסימן עם כל מה שנלמד עד עכשיו.</span></div>
+      <div class="rung"><i>4</i><b>משפטים וטקסטים</b><span>קריאה חוזרת לשיפור שטף, ואחריה דפי קריאה בטקסטים.</span></div>
+    </div>
+    <p class="mini">חיריק, חולם, צירה וסגול ושורוק וקובוץ בנויים בארבע הרמות. קמץ ופתח, דגש ושווא כוללים משחקים והדרכה לילד ולהורה, וקריאת משפטים.</p>
   </div>
   <div class="sig">חן קלימיאן | לדבר עם ילדים</div>
 </section>
@@ -228,6 +303,32 @@ ul.dots li:before{background:#E0648A}
   <div class="sig">חן קלימיאן | לדבר עם ילדים</div>
 </section>
 
+<!-- 4א מה בכל שיעור עסקי -->
+<section class="page">
+  <div class="shape" style="width:46mm;height:46mm;background:var(--mint2);top:-14mm;left:-12mm;opacity:.8"></div>
+  <div class="content">
+    <h2>מה יש <em>בכל שיעור עסקי</em></h2>
+    <p>44 שלבים ו-43 סרטונים, מהצעד הראשון ועד הלקוחות הראשונים, עם משימה בכל נושא.</p>
+    <table class="tbl"><thead><tr><th>שיעור</th><th class="c">שלבים</th><th class="c">סרטונים</th></tr></thead><tbody>
+<tr><td>1. איך מתחילים</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td>2. פתיחת עסק והנהלת חשבונות</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>3. עיצוב פוסטים, חומרי למידה ופלאיירים בקנבה<small>תמונות AI, עריכת סרטונים, משחקי קלפים ומסלולי משחק</small></td><td class="c">11</td><td class="c">9</td></tr>
+<tr><td>4. תמחור ומכירות</td><td class="c">4</td><td class="c">6</td></tr>
+<tr><td>5. שיווק ברשתות החברתיות</td><td class="c">7</td><td class="c">5</td></tr>
+<tr><td>6. פרסום ממומן</td><td class="c">4</td><td class="c">2</td></tr>
+<tr><td>7. הקמת דף נחיתה ואתר משלך</td><td class="c">3</td><td class="c">1</td></tr>
+<tr><td>8. איך הופכים את ההורים למשווקים שלך</td><td class="c">5</td><td class="c">3</td></tr>
+<tr><td>מפגשי שאלות ותשובות מוקלטים<small>יולי עד נובמבר 2026</small></td><td class="c">5</td><td class="c">12</td></tr>
+<tr class="tot"><td>סך הכול בהכשרה העסקית</td><td class="c">44</td><td class="c">43</td></tr>
+</tbody></table>
+    <div class="box pink" style="margin-top:5mm">
+      <h3>חומרים מוכנים לעבודה</h3>
+      <p>מערכי שיעור, קבצים עסקיים, דפי עבודה להדפסה, כרטיסיות להורים ומעקב התקדמות דיגיטלי, כדי שתתחילי לעבוד כבר בשבוע הראשון.</p>
+    </div>
+  </div>
+  <div class="sig">חן קלימיאן | לדבר עם ילדים</div>
+</section>
+
 <!-- 5 בונוסים וסיום -->
 <section class="page">
   <div class="shape" style="width:44mm;height:44mm;background:var(--pink);top:-12mm;left:-12mm"></div>
@@ -248,10 +349,10 @@ ul.dots li:before{background:#E0648A}
       <div class="box sky" style="margin-top:2mm">
         <h3>כל המשחקים</h3>
         <ul class="dots">
-          <li>אותיות בקלות: המשחקים</li>
-          <li>קוראים בקלות: המשחקים</li>
-          <li>מספרים בקלות: המשחקים</li>
-          <li>מודעות פונולוגית: המשחקים</li>
+          <li>אותיות בקלות: 172 משחקים</li>
+          <li>קוראים בקלות: 216 משחקים</li>
+          <li>מספרים בקלות: 123 משחקים</li>
+          <li>מודעות פונולוגית: 38 משחקים</li>
         </ul>
       </div>
     </div>
