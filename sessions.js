@@ -2,6 +2,9 @@
    הכלל: יום שני הראשון בחודש ב-20:00. אם זה חג או ערב חג: שני שאחריו. אם גם הוא חג (כולל חול המועד): שני שלפני הראשון.
    בשימוש גם בדף (index.html) וגם בסוכן החודשי שבונה את קובץ היומן (training-links-agent/update.mjs). */
 (function (g) {
+  /* מתוך היומן המשותף "מפגשי ליווי - תוכנית ההכשרה" (חן, 29.12.26). לא לערוך כאן: משנים ביומן, וסוכן training-meetings-agent מעדכן */
+  /*CAL-START*/var CAL = [];/*CAL-END*/
+  var DEF_TITLE = 'מפגש ליווי מקצועי-עסקי עם חן קלימיאן', DEF_ZOOM = 'https://us02web.zoom.us/j/85712455892';
   var COUNT = 12;
   var CANCELLED = ['2026-12']; /* חודשים שבהם אין מפגש. דצמבר 2026 בוטל (חן, 1.12.26) */
   var heb = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -30,30 +33,46 @@
     return first;
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  /* 12 המפגשים הקרובים, החל מתאריך נתון (ברירת מחדל: היום). מפגש של היום עדיין מוצג. */
+  var off = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hour: 'numeric', hourCycle: 'h23' });
+  var ilf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  function utc(z) { return new Date(Date.UTC(+z.slice(0, 4), +z.slice(4, 6) - 1, +z.slice(6, 8), +z.slice(9, 11), +z.slice(11, 13))); }
+  function il(z) { var o = {}; ilf.formatToParts(utc(z)).forEach(function (p) { o[p.type] = p.value; }); return { ymd: o.year + o.month + o.day, hm: o.hour + ':' + o.minute }; }
+  function make(d, x) {
+    var ymd = d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
+    return { date: d, label: pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1) + '.' + String(d.getUTCFullYear()).slice(2), ymd: ymd,
+      hm: x ? il(x.s).hm : '20:00', day: 'יום ' + ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][d.getUTCDay()],
+      title: x ? x.t : DEF_TITLE, custom: !!x && x.t !== DEF_TITLE, zoom: (x && x.z) || DEF_ZOOM, note: (x && x.d) || '', cal: x || null };
+  }
+  /* 12 המפגשים הקרובים, החל מתאריך נתון (ברירת מחדל: היום). מפגש של היום עדיין מוצג.
+     קודם מה שביומן המשותף, ואחרי המפגש האחרון שביומן ממשיכים לפי הכלל. */
   g.tkSessions = function (now) {
     now = now || new Date();
-    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 12);
-    var out = [], y = now.getFullYear(), m = now.getMonth();
+    var today = '' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate());
+    var out = [], y = now.getFullYear(), m = now.getMonth(), last = '';
+    CAL.forEach(function (x) {
+      var k = il(x.s).ymd; if (k.slice(0, 6) > last) last = k.slice(0, 6);
+      if (k >= today && out.length < COUNT) out.push(make(new Date(Date.UTC(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6), 12)), x));
+    });
     for (var i = 0; out.length < COUNT && i < 40; i++) {
       var yy = y + Math.floor((m + i) / 12), mm = (m + i) % 12;
-      if (CANCELLED.indexOf(yy + '-' + pad(mm + 1)) >= 0) continue;
-      var d = meetingOf(yy, mm);
-      if (d.getTime() >= today) out.push({ date: d, label: pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1) + '.' + String(d.getUTCFullYear()).slice(2), ymd: d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) });
+      if ('' + yy + pad(mm + 1) <= last || CANCELLED.indexOf(yy + '-' + pad(mm + 1)) >= 0) continue;
+      var s = make(meetingOf(yy, mm));
+      if (s.ymd >= today) out.push(s);
     }
     return out;
   };
-  /* שעת ההתחלה ב-UTC (20:00 בישראל, כולל שעון קיץ) */
+  /* קובץ היומן שאליו נרשמות המשתתפות. המזהה של כל מפגש קבוע, ולכן שינוי תאריך מזיז אותו ולא יוצר כפילות */
+  function esc(t) { return String(t).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
   g.tkSessionsIcs = function (now) {
-    var url = 'https://us02web.zoom.us/j/85712455892';
-    var off = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hour: 'numeric', hourCycle: 'h23' });
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//talkwithkids.co.il//training sessions//HE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//talkwithkids.co.il//training sessions//HE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'X-WR-CALNAME:מפגשי ליווי - תוכנית ההכשרה', 'X-WR-TIMEZONE:Asia/Jerusalem', 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H'];
     g.tkSessions(now).forEach(function (s) {
-      var offset = (+off.format(s.date)) - 12, start = 20 - offset;
-      lines.push('BEGIN:VEVENT', 'UID:tk-mentoring-' + s.ymd + '@talkwithkids.co.il', 'DTSTAMP:' + s.ymd + 'T000000Z',
-        'DTSTART:' + s.ymd + 'T' + pad(start) + '0000Z', 'DTEND:' + s.ymd + 'T' + pad(start + 1) + '3000Z',
-        'SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן', 'DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: ' + url,
-        'LOCATION:Zoom', 'URL:' + url, 'END:VEVENT');
+      var h = 20 - ((+off.format(s.date)) - 12);
+      var st = s.cal ? s.cal.s : s.ymd + 'T' + pad(h) + '0000Z', en = s.cal ? s.cal.e : s.ymd + 'T' + pad(h + 1) + '3000Z';
+      lines.push('BEGIN:VEVENT', 'UID:' + (s.cal ? s.cal.u : 'tk-mentoring-' + s.ymd + '@talkwithkids.co.il'), 'DTSTAMP:' + (s.cal ? s.cal.m : s.ymd + 'T000000Z'),
+        'DTSTART:' + st, 'DTEND:' + en, 'SUMMARY:' + esc(s.title),
+        'DESCRIPTION:' + esc('מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: ' + s.zoom + (s.note ? '\n' + s.note : '')),
+        'LOCATION:' + esc(s.zoom), 'URL:' + s.zoom, 'END:VEVENT');
     });
     lines.push('END:VCALENDAR');
     return lines.join('\r\n') + '\r\n';
