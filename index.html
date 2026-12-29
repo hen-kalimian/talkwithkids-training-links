@@ -189,6 +189,7 @@ html body .grid #opening-video~.card:last-child:nth-child(even){grid-column:1/-1
 </style>
 <link rel="stylesheet" href="https://hen-kalimian.github.io/writing-games/hen-shortcuts/skin.css?v=1">
 <script src="https://hen-kalimian.github.io/writing-games/hen-shortcuts/skin.js?v=1" defer></script>
+<style>#hana{display:block;margin:12px auto 0;border:0;border-radius:99px;background:#D14175;color:#fff;font:700 16px Rubik,"Open Sans",Arial,sans-serif;padding:12px 24px;cursor:pointer}#hana:hover{background:#B8236B}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -224,6 +225,14 @@ html body .grid #opening-video~.card:last-child:nth-child(even){grid-column:1/-1
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-4 4V5Z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="12.5" x2="13" y2="12.5"/></svg></span>
       <span class="label">קבוצת הוואטסאפ של המשתתפות</span>
     </a>
+    <a class="card c-mint" id="dir-list" href="https://www.talkwithkids.co.il/participant-page/7b1cb202-303a-4d6e-ad78-75a15967a290/step/bc2eba96-00c3-496a-ab1f-902ae0accaa0?open=list" target="_blank" rel="noopener">
+      <span class="icon"><img class="hs-art" src="https://hen-kalimian.github.io/writing-games/hen-shortcuts/art/team.png" alt=""></span>
+      <span class="label">דף הקשר של המשתתפות</span>
+    </a>
+    <a class="card c-gold" id="dir-update" href="https://www.talkwithkids.co.il/participant-page/7b1cb202-303a-4d6e-ad78-75a15967a290/step/bc2eba96-00c3-496a-ab1f-902ae0accaa0?open=update" target="_blank" rel="noopener">
+      <span class="icon"><img class="hs-art" src="https://hen-kalimian.github.io/writing-games/hen-shortcuts/art/script.png" alt=""></span>
+      <span class="label">עדכון הפרטים שלי</span>
+    </a>
     <a class="card c-rose" href="https://www.talkwithkids.co.il/mom" target="_blank" rel="noopener">
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span>
       <span class="label">למימוש 3 חודשים ב-1 ש&quot;ח במועדון האימהות<br><b>קוד קופון: אמא</b></span>
@@ -235,6 +244,7 @@ html body .grid #opening-video~.card:last-child:nth-child(even){grid-column:1/-1
     <p class="hint">כתבי מילה, למשל &quot;מערכים&quot; או &quot;חשבוניות&quot;, ונראה לך באיזו תוכנית ובאיזה פרק זה נמצא.</p>
     <input id="lq" type="search" placeholder="למשל: מערכים" autocomplete="off" aria-label="חיפוש שיעור בתוכנית ההכשרה">
     <ul id="lres"></ul>
+    <button id="hana" type="button">לשאול את חנה הרובוטית</button>
   </div>
 
   <div class="wide-card">
@@ -311,6 +321,13 @@ html body .grid #opening-video~.card:last-child:nth-child(even){grid-column:1/-1
     }
     q.addEventListener('input',run);
   })();
+</script>
+<script>
+/* חנה (חן, 29.12.26): בתוך האתר החלון שלה נפתח בעמוד עצמו; כשהדף פתוח לבד היא נטענת כאן */
+(function(){var b=document.getElementById('hana');
+if(window.top!==window.self){b.onclick=function(){window.top.postMessage('twk-hana','https://www.talkwithkids.co.il')};return}
+var s=document.createElement('script');s.src='https://hen-kalimian.github.io/talkwithkids-programs-shortcut/assistant.js?v=30';s.async=true;document.head.appendChild(s);
+b.onclick=function(){if(window.__twkHana)window.__twkHana()}})();
 </script>
 </body>
 </html>
