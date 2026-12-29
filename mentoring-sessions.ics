@@ -3,124 +3,128 @@ VERSION:2.0
 PRODID:-//talkwithkids.co.il//training sessions//HE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
+X-WR-CALNAME:מפגשי ליווי - תוכנית ההכשרה
+X-WR-TIMEZONE:Asia/Jerusalem
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:tk-mentoring-20270104@talkwithkids.co.il
-DTSTAMP:20270104T000000Z
+UID:hua41temc73c1gg00dl3j7ievg@google.com
+DTSTAMP:20261229T073423Z
 DTSTART:20270104T180000Z
 DTEND:20270104T193000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20270201@talkwithkids.co.il
-DTSTAMP:20270201T000000Z
+UID:ijs1k9daat9lbdslm4s6plnofg@google.com
+DTSTAMP:20261229T073424Z
 DTSTART:20270201T180000Z
 DTEND:20270201T193000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20270301@talkwithkids.co.il
-DTSTAMP:20270301T000000Z
+UID:rm3st56k4qtv7afe79rbslikfk@google.com
+DTSTAMP:20261229T073425Z
 DTSTART:20270301T180000Z
 DTEND:20270301T193000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20270405@talkwithkids.co.il
-DTSTAMP:20270405T000000Z
+UID:581nvpfbgam21fvalthl6jk710@google.com
+DTSTAMP:20261229T073426Z
 DTSTART:20270405T170000Z
 DTEND:20270405T183000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20270503@talkwithkids.co.il
-DTSTAMP:20270503T000000Z
+UID:0v33kuo5rar3o6dbn640f6c4o8@google.com
+DTSTAMP:20261229T073427Z
 DTSTART:20270503T170000Z
 DTEND:20270503T183000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20270607@talkwithkids.co.il
-DTSTAMP:20270607T000000Z
+UID:tmu5ll0vb55j2m8rm3stvd33rc@google.com
+DTSTAMP:20261229T073428Z
 DTSTART:20270607T170000Z
 DTEND:20270607T183000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20270705@talkwithkids.co.il
-DTSTAMP:20270705T000000Z
+UID:k8g91pqhk9tuq360b5vier1l20@google.com
+DTSTAMP:20261229T073429Z
 DTSTART:20270705T170000Z
 DTEND:20270705T183000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20270802@talkwithkids.co.il
-DTSTAMP:20270802T000000Z
+UID:1oi2045bl6fmvogm9nvuj2a0b8@google.com
+DTSTAMP:20261229T073430Z
 DTSTART:20270802T170000Z
 DTEND:20270802T183000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20270906@talkwithkids.co.il
-DTSTAMP:20270906T000000Z
+UID:5l6qpj5r104kngcf66r3k7agr0@google.com
+DTSTAMP:20261229T073431Z
 DTSTART:20270906T170000Z
 DTEND:20270906T183000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20271004@talkwithkids.co.il
-DTSTAMP:20271004T000000Z
+UID:aq0rp937ritqdtm5d4k2bgcpn8@google.com
+DTSTAMP:20261229T073432Z
 DTSTART:20271004T170000Z
 DTEND:20271004T183000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20271101@talkwithkids.co.il
-DTSTAMP:20271101T000000Z
+UID:a9l615agspted0r6nt11da596k@google.com
+DTSTAMP:20261229T073433Z
 DTSTART:20271101T180000Z
 DTEND:20271101T193000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 BEGIN:VEVENT
-UID:tk-mentoring-20271206@talkwithkids.co.il
-DTSTAMP:20271206T000000Z
+UID:h8bga6ro83n5ne6b566fp2bqjk@google.com
+DTSTAMP:20261229T073434Z
 DTSTART:20271206T180000Z
 DTEND:20271206T193000Z
 SUMMARY:מפגש ליווי מקצועי-עסקי עם חן קלימיאן
 DESCRIPTION:מפגש הליווי החודשי לתוכנית ההכשרה. קישור לזום: https://us02web.zoom.us/j/85712455892
-LOCATION:Zoom
+LOCATION:https://us02web.zoom.us/j/85712455892
 URL:https://us02web.zoom.us/j/85712455892
 END:VEVENT
 END:VCALENDAR
