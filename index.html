@@ -329,6 +329,6 @@ if(window.top!==window.self){b.onclick=function(){window.top.postMessage('twk-ha
 var s=document.createElement('script');s.src='https://hen-kalimian.github.io/talkwithkids-programs-shortcut/assistant.js?v=30';s.async=true;document.head.appendChild(s);
 b.onclick=function(){if(window.__twkHana)window.__twkHana()}})();
 </script>
-<script id="autoh">/* 29.12.26: מודיע לאתר את הגובה האמיתי, כדי שלא יישאר רווח ריק בתחתית (hub-height.js) */(function(){if(window.top===window)return;var l=0;function f(){var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom)+16;if(Math.abs(h-l)>3){l=h;parent.postMessage({wgHubH:h},'*')}}addEventListener('load',f);setInterval(f,700)})()</script>
+<script id="autoh">/* 30.12.26: מודיע לאתר את הגובה המלא (כולל השוליים, ובלי תלות בגלילה), וכשהכול נכנס מבטל גלילה פנימית כדי שהאצבע תגלול את הדף עצמו */(function(){if(window.top===window)return;var l=0,d=document.documentElement,b=document.body;b.style.setProperty('min-height','0','important');b.style.setProperty('padding-bottom','16px','important');function f(){var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+(window.pageYOffset||0))+16;if(Math.abs(h-l)>1){l=h;parent.postMessage({wgHubH:h},'*')}var fit=innerHeight>=h-1;d.style.overflow=fit?'hidden':'';if(fit&&window.pageYOffset)scrollTo(0,0)}f();addEventListener('load',f);addEventListener('resize',f);setInterval(f,500);setInterval(function(){l=0},4000)})()</script>
 </body>
 </html>
